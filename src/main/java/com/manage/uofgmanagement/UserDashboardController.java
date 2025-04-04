@@ -7,7 +7,6 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -16,33 +15,9 @@ import java.util.ResourceBundle;
 
 public class UserDashboardController implements Initializable {
 
-
-    @FXML
-    private Label usernameLabel;
-
-    @FXML
-    private Label enrolledCoursesLabel;
-
-    @FXML
-    private Label completedCoursesLabel;
-
-    @FXML
-    private Label pendingAssignmentsLabel;
-
-    @FXML
-    private Label notificationsLabel;
-
-    @FXML
-    private Label subjectManagementLabel;
-
-    @FXML
-    private Label courseManagementLabel;
-
+    // Only the buttons that remain from the updated FXML:
     @FXML
     private Button viewProfileButton;
-
-    @FXML
-    private Button editProfileButton;
 
     @FXML
     private Button viewSubjectsButton;
@@ -50,14 +25,13 @@ public class UserDashboardController implements Initializable {
     @FXML
     private Button viewCoursesButton;
 
+    // These buttons have been repurposed:
+    // "View Assignments" is now "View Students"
     @FXML
     private Button viewAssignmentsButton;
-
+    // "Submit Assignment" is now "View Faculty"
     @FXML
     private Button submitAssignmentButton;
-
-    @FXML
-    private Button viewNotificationsButton;
 
     @FXML
     private Button logoutButton2;
@@ -72,39 +46,18 @@ public class UserDashboardController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        usernameLabel.setText("John Doe");
-        enrolledCoursesLabel.setText("5");
-        completedCoursesLabel.setText("3");
-        pendingAssignmentsLabel.setText("2");
-        notificationsLabel.setText("1");
-
         // Set up button event handlers
         viewProfileButton.setOnAction(this::handleViewProfile);
-        editProfileButton.setOnAction(this::handleEditProfile);
         viewSubjectsButton.setOnAction(this::handleViewSubjects);
         viewCoursesButton.setOnAction(this::handleViewCourses);
-        viewAssignmentsButton.setOnAction(this::handleViewAssignments);
-        submitAssignmentButton.setOnAction(this::handleSubmitAssignment);
-        viewNotificationsButton.setOnAction(this::handleViewNotifications);
+        viewAssignmentsButton.setOnAction(this::handleViewStudents);
+        submitAssignmentButton.setOnAction(this::handleViewFaculty);
         logoutButton2.setOnAction(this::handleLogout2);
     }
 
     private void handleViewProfile(ActionEvent event) {
         System.out.println("View Profile button clicked.");
-        //System.out.println(EditProfile.getEmail());
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/StudentManagementUser.fxml"));
-            Parent root = loader.load();
-            Stage profileStage = new Stage();
-            profileStage.setScene(new Scene(root));
-            profileStage.setTitle("Student Profile");
-            profileStage.show();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-    private void handleEditProfile(ActionEvent event) {
-        System.out.println("Edit Profile button clicked.");
+        // TODO: Implement view profile functionality
     }
 
     private void handleViewSubjects(ActionEvent event) {
@@ -112,11 +65,10 @@ public class UserDashboardController implements Initializable {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/ViewSubjects.fxml"));
             Parent root = loader.load();
-
-            Stage facultyStage = new Stage();
-            facultyStage.setScene(new Scene(root));
-            facultyStage.setTitle("Subject View");
-            facultyStage.show();
+            Stage subjectStage = new Stage();
+            subjectStage.setScene(new Scene(root));
+            subjectStage.setTitle("Subject View");
+            subjectStage.show();
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -128,13 +80,10 @@ public class UserDashboardController implements Initializable {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/CourseDashboard.fxml"));
             Parent root = loader.load();
 
-            // Get the controller for CourseDashboard
+            // Get the CourseDashboard controller and pass admin status
             CourseDashboardController controller = loader.getController();
-
-            // Pass admin status to the CourseDashboard
             controller.setAdmin(isAdmin);
 
-            // Open Course Dashboard
             Stage courseViewStage = new Stage();
             courseViewStage.setTitle("Course Dashboard");
             courseViewStage.setScene(new Scene(root));
@@ -144,30 +93,28 @@ public class UserDashboardController implements Initializable {
         }
     }
 
-    private void handleViewAssignments(ActionEvent event) {
-        System.out.println("View Assignments button clicked.");
+    // Renamed method: previously "handleViewAssignments"
+    private void handleViewStudents(ActionEvent event) {
+        System.out.println("View Students button clicked.");
+        // TODO: Implement functionality to view students
     }
 
-    private void handleSubmitAssignment(ActionEvent event) {
-        System.out.println("Submit Assignment button clicked.");
+    // Renamed method: previously "handleSubmitAssignment"
+    private void handleViewFaculty(ActionEvent event) {
+        System.out.println("View Faculty button clicked.");
+        // TODO: Implement functionality to view faculty
     }
 
-    private void handleViewNotifications(ActionEvent event) {
-        System.out.println("View Notifications button clicked.");
-    }
-    // Logout method
     @FXML
     private void handleLogout2(ActionEvent event) {
         try {
-            // Get the current stage (user dashboard window) and close it
+            // Close the current user dashboard window
             Stage currentStage = (Stage) logoutButton2.getScene().getWindow();
             currentStage.close();
 
-            // Load the login FXML file
+            // Load the login window
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/Login.fxml"));
             Parent root = loader.load();
-
-            // Create a new stage (login window) and show it
             Stage loginStage = new Stage();
             loginStage.setScene(new Scene(root));
             loginStage.setTitle("Login");
