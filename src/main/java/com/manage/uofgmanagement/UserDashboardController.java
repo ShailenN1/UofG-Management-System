@@ -57,7 +57,17 @@ public class UserDashboardController implements Initializable {
 
     private void handleViewProfile(ActionEvent event) {
         System.out.println("View Profile button clicked.");
-        // TODO: Implement view profile functionality
+        //System.out.println(EditProfile.getEmail());
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/StudentManagementUser.fxml"));
+            Parent root = loader.load();
+            Stage profileStage = new Stage();
+            profileStage.setScene(new Scene(root));
+            profileStage.setTitle("Student Profile");
+            profileStage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     private void handleViewSubjects(ActionEvent event) {

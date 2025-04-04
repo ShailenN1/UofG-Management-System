@@ -7,7 +7,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class LoginApp extends Application {
+public class LoginApp extends Application{
     @Override
     public void start(Stage primaryStage) throws IOException {
         ExcelReader.loadUserData(); // Loading all user data before UI generation
