@@ -2,7 +2,6 @@
 
 A desktop app that models how a university tracks students, courses, and enrolment. Log in as a **student** to browse and enroll in courses, or as an **administrator** to manage the records behind them. Built with Java and JavaFX as a team project in a group of 6.
 
-![Admin course dashboard](screenshots/admin-course-dashboard.png)
 
 ## At a glance
 
@@ -12,6 +11,7 @@ A desktop app that models how a university tracks students, courses, and enrolme
 | **UI** | JavaFX with FXML layouts |
 | **Build tool** | Maven (wrapper included) |
 | **IDE** | IntelliJ IDEA |
+| **Data** | An Excel file (`UMS_Data.xlsx`) read by `ExcelReader`, plus local `.db` files |
 | **Team** | 6 students, collaborating through GitHub forks, pull requests, and merges |
 
 ## What it does
@@ -32,7 +32,7 @@ Each screen is a pair of files: an **FXML file** describing the layout, and a **
 | Area | Controller examples |
 |---|---|
 | Login and navigation | `LoginApp`, `LoginController`, `UserDashboardController`, `AdminDashboardController` |
-| People | `StudentManagementController`, `FacultyManagementController` |
+| People | `StudentManagmentController`, `FacultyManagementController` |
 | Courses and subjects | `CourseDashboardController`, `AddEditCourseController`, `SubjectManagementController` |
 | Enrolment | `EnrollmentManagementControllerUser`, `EnrollmentManagementControllerAdmin` |
 | Other | `EventManagementController` |
