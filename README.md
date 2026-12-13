@@ -43,20 +43,15 @@ Keeping administrator and student screens in separate controllers means the admi
 
 **Admin course dashboard.** Admins see every course section with its capacity, lecture time, and exam details, and can add, edit, or delete courses.
 
-![Admin course dashboard](screenshots/admin-course-dashboard.png)
 
 **Add and edit a course.** The same form is used to create a new course or update an existing one, covering name, code, section, professor, lecture time, location, capacity, exam details, and assigned faculty.
 
-![Add course form](screenshots/add-course.png)
-![Edit course form](screenshots/edit-course.png)
 
 **Admin enrollment management.** Choose a course from the dropdown to see its enrolled and waitlisted students, then enroll a student, assign faculty, or drop a student.
 
-![Admin enrollment management](screenshots/admin-enrollment.png)
 
 **Student course dashboard.** Students see the same course list, but the admin-only buttons (Add, Edit, Delete, Enroll Admin) are disabled. A student selects a course, clicks **Enroll Student** to see the course details, then confirms by entering their name.
 
-![Student course dashboard](screenshots/student-course-dashboard.png)
 
 ## Run it yourself
 
